@@ -1,0 +1,55 @@
+@font-face {
+    font-family: "real";
+    src: url("assets/font.ttf") format("truetype");
+    font-display: swap;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background: black;
+    color: white;
+    font-family: "real", monospace;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+}
+
+.box {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+
+.start-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "real", monospace;
+    font-size: 20px;
+    cursor: pointer;
+    color: white;
+}
+
+.start-line:hover {
+    color: yellow;
+}
+
+.start-line:hover .heart {
+    filter: brightness(1) ;
+    transform: scale(1);
+}
+
+.heart {
+    filter: brightness(0) ;
+    width: 40px;
+    height: 40px;
+    transition: 0.1s;
+}
