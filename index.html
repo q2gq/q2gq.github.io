@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="ok.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="box">
+    <h1 id="box"></h1>
+  </div>
+
+<div class="start-line">
+  <img src="assets/SOUL.png" class="heart">
+  <h2 class="start-text">START</h2>
+</div>
+
+</div>
+
+</body>
+
+<script>
+const lines = [
+  "stop clicking pplsplsplspls",
+  "your not meant to be here :3",
+  "leave now",
+  "did you know that uh",
+  "why are you still clicking?",
+  "...",
+  "ok so 2 + 2 is 5"
+];
+
+let currentText = "";
+let charIndex = 0;
+let typing = false;
+
+const audio = new Audio("assets/text.wav");
+audio.volume = 0.5;
+
+const bgm = document.getElementById("bgm");
+
+let started = false;
+
+document.querySelector(".start-line").addEventListener("click", () => {
+  if (!started) {
+    started = true;
+    bgm.play();
+  }
+
+  if (typing) return;
+
+  currentText = lines[Math.floor(Math.random() * lines.length)];
+  charIndex = 0;
+  document.getElementById("box").innerHTML = "";
+
+  typeWriter();
+});
+
+function playSound() {
+  const clone = audio.cloneNode();
+  clone.volume = 0.5;
+  clone.play();
+}
+
+function typeWriter() {
+  typing = true;
+
+  if (charIndex < currentText.length) {
+    document.getElementById("box").innerHTML += currentText[charIndex];
+
+    if (currentText[charIndex] !== " ") {
+      playSound();
+    }
+
+    charIndex++;
+    setTimeout(typeWriter, 60);
+  } else {
+    typing = false;
+  }
+}
+</script>
+
+</html>
